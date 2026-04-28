@@ -1,0 +1,12 @@
+{
+  "name": "quality-posters",
+  "version": "0.1.0",
+  "description": "Claude Code skill: generate posters across 23 visual styles via GPT Image 2.",
+  "type": "module",
+  "main": "generate.js",
+  "scripts": {
+    "list": "node generate.js --list",
+    "generate": "node generate.js"
+  },
+  "license": "MIT"
+}
