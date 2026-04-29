@@ -1,9 +1,22 @@
-// Quality Posters — style catalog (31 styles)
+// Fantastic Posters — style catalog (33 styles).
 // Each style has a `build(input)` that returns the final prompt string.
-// `input` is `{ title, subtitle, body, footer, subject }` — all optional.
+// `input` is `{ title, subtitle, body, footer, subject, palette }` — all optional.
+// `palette` (if supplied) is injected as a "Strict palette: ..." override clause
+// that takes precedence over style defaults (handled in generate.js).
+//
+// Each style may declare:
+//   needsPhoto:    true  → requires --ref=<image>, switches to gpt-image-2/edit
+//   experimental:  true  → excluded from auto-picker unless --include-experimental
+//   required:      array of input fields the style expects
 
 function f(v, fallback) {
   return (v && String(v).trim()) || fallback;
+}
+
+// Helper: append a strict-palette override clause to any prompt.
+export function applyPaletteOverride(prompt, palette) {
+  if (!palette) return prompt;
+  return `${prompt}\n\nStrict palette override (takes precedence over style defaults): ${palette}. Use only these colours.`;
 }
 
 export const styles = {
@@ -29,7 +42,7 @@ export const styles = {
 
   'corporate-report': {
     label: 'Corporate Annual Report',
-    build: (i) => `A corporate annual report cover, portrait orientation, premium executive design. Clean off-white background with ${f(i.subject, 'a single elegant editorial photograph filling the upper two-thirds: a sweeping aerial view of a sustainable vertical farm tower at golden hour, glass facets reflecting warm orange light, distant city skyline blurred')}. Below the image, generous whitespace and refined serif typography. Title in deep navy: "${f(i.title, 'Cultivating Tomorrow')}". Subtitle in lighter weight: "${f(i.subtitle, 'ACME HOLDINGS · ANNUAL REPORT 2025')}". Small footer with stock ticker and ISIN: "${f(i.footer, 'ACME · NYSE')}". Embossed corporate logo (abstract letter) top-left. Premium executive publication feel.`,
+    build: (i) => `A corporate annual report cover, portrait orientation, premium executive design. Clean off-white background with ${f(i.subject, 'a single elegant editorial photograph filling the upper two-thirds: a sweeping aerial view of a sustainable vertical farm tower at golden hour, glass facets reflecting warm orange light, distant city skyline blurred')}. Below the image, generous whitespace and refined serif typography. Title in deep navy: "${f(i.title, 'Cultivating Tomorrow')}". Subtitle in lighter weight: "${f(i.subtitle, '[CLIENT NAME] · ANNUAL REPORT [YEAR]')}". Small footer with stock ticker and ISIN: "${f(i.footer, '[TICKER · EXCHANGE]')}". Embossed corporate logo (abstract letter) top-left. Premium executive publication feel.`,
   },
 
   'indie-gig-riso': {
@@ -170,8 +183,19 @@ Top-right corner: a tiny minimal brokerage wordmark in deep navy. Portrait orien
     build: (i) => `A minimalist tech product reveal poster, portrait orientation, keynote-stage aesthetic. Pure black background with a single soft luminous cool-blue radial halo glowing from the centre. Centred and floating: ${f(i.subject, 'a single sleek product hero shot of a thin matte-grey ceramic wearable device — a perfectly circular puck about the size of a watch face, polished aluminium edge, single tiny illuminated white dot indicator')}. Hyper-detailed photoreal product photography, dramatic single-source key light from the upper-left, soft falloff, every surface flawless, shallow depth of field, faint specular highlights. Top of poster in ultra-thin sans-serif geometric type, lowercase: "${f(i.title, 'lume')}". Beneath in even thinner spaced caps: "${f(i.subtitle, 'ATTENTION, REIMAGINED')}". Far below the product, single short line in tiny tracked grey caps: "${f(i.footer, 'OCTOBER 14')}". Generous negative space. No bullet points, no specs.`,
   },
 
+  'brutalist-broadcast': {
+    label: 'Brutalist Broadcast',
+    build: (i) => `A high-contrast brutalist sports campaign poster, portrait orientation, modular 3-row grid composition with broadcast lower-third energy. Heavy stencil/condensed sans-serif typography, jersey-number digit dominating one row. ${f(i.subject, 'A duotone photograph band of an athlete mid-effort, treated in single-channel ink — high contrast black-and-cream, slightly halftoned, like a broadcast graphic still')}. Layout reads top-to-bottom: row one is a giant tabloid number/title combo, row two is the duotone photo band edge-to-edge, row three is a black panel with stacked details in monospace caps. Strict palette: matte black #111, cream #F2E9DC, single accent (terracotta or hazard-yellow). Top of poster, broadcast-style title in heavy condensed sans: "${f(i.title, '[TITLE]')}". Sub-line in tracked caps: "${f(i.subtitle, '[SUBTITLE]')}". Bottom black panel with details in mono caps: "${f(i.footer, '[DATE · VENUE · PRICE]')}". Print-press registration grit, no decoration, jersey-number scale.`,
+  },
+
+  'emerald-nocturne': {
+    label: 'Emerald Nocturne',
+    build: (i) => `An evening hospitality poster, portrait orientation, deep velvet jewel-tone aesthetic. Background: rich emerald-green (#0E3B2E) with a subtle moiré or velvet texture. Brass and champagne metallic accents — thin hairline rules in burnished brass framing the layout. ${f(i.subject, 'A single inset photograph centred upper-third — a moody close-up of a wine glass on a marble bar, candlelight catching the rim, dressed in soft amber haze')}. Classical engraved small-caps display serif for the headline, set in champagne-gold: "${f(i.title, '[VENUE]')}". Below in fine italic ivory: "${f(i.subtitle, '[OCCASION]')}". Body block in centred Caslon-style serif, ivory: "${f(i.body, '[DETAILS]')}". Bottom plate, tracked small caps in brass: "${f(i.footer, '[DATE · ADDRESS]')}". Refined late-night menu-card energy, no clutter. Print quality, faint paper-press grain.`,
+  },
+
   'absurd-transit-map': {
     label: 'Absurd Transit Map',
+    experimental: true,
     build: (i) => `A Massimo Vignelli-style transit map poster, portrait orientation, designed in the precise visual language of the 1972 New York City subway diagram. Pure white background. Clean 60-degree-and-45-degree angled coloured route lines crossing the poster: a hot-pink line, a deep-navy line, a marigold line, a forest-green line, a slate-grey line, all with perfect rounded corners and consistent stroke width. Stations rendered as small black dots with thin tick marks, labelled in tight Helvetica caps. The lines and stations are real-looking but the names are emotional states — stations include: ${f(i.subject, '"MILD ANXIETY JUNCTION", "THE DREAD EXPRESS", "QUIET SUNDAY", "OPTIMISM HEIGHTS", "MIDNIGHT REGRET", "SLOW REVELATION", "CRYING ON THE BUS", "AN OLD SONG ON SHUFFLE", "HOPE / LOSS INTERCHANGE"')}. Top-right corner master title in heavy Helvetica caps: "${f(i.title, 'INNER LINES')}". Below in small light caps: "${f(i.subtitle, 'A DIAGRAM OF MOODS · UPDATED APRIL 2026')}". Bottom-right small block: a transit-style legend showing each colour line by category. Bottom-left tiny tracked caps: "${f(i.footer, 'TRANSIT-INSPIRED · NOT FOR ACTUAL TRAVEL')}". Crisp printed feel.`,
   },
 };
@@ -207,11 +231,16 @@ const PICK_RULES = [
   ['neon-noir-cyberpunk', /\b(cyberpunk|neon noir|dystopian|megacity|hologram)\b/i],
   ['streetwear-lookbook', /\b(streetwear|lookbook|drop|collection|hypebeast)\b/i],
   ['minimal-tech-keynote', /\b(tech product|keynote|gadget reveal|product launch|apple.style)\b/i],
-  ['absurd-transit-map', /\b(transit map|subway|vignelli|mood map|diagram)\b/i],
+  ['brutalist-broadcast', /\b(brutalist|broadcast|tabloid|jersey number|hyrox|crossfit|race day|combat sport)\b/i],
+  ['emerald-nocturne', /\b(restaurant|wine bar|cocktail|nightclub|jazz lounge|brasserie|menu card|hospitality)\b/i],
+  // Experimental styles (excluded from auto-picker by default; reachable via --style= or --include-experimental)
+  ['absurd-transit-map', /\b(transit map|subway|vignelli|mood map|diagram)\b/i, { experimental: true }],
 ];
 
-export function pickStyle(brief) {
-  for (const [id, rx] of PICK_RULES) {
+export function pickStyle(brief, { includeExperimental = false } = {}) {
+  for (const rule of PICK_RULES) {
+    const [id, rx, opts] = rule;
+    if (opts?.experimental && !includeExperimental) continue;
     if (rx.test(brief)) return id;
   }
   return null;
