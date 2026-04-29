@@ -1,6 +1,6 @@
 # Quality Posters
 
-A Claude Code skill that generates beautiful posters across **23 distinct visual styles** using OpenAI's GPT Image 2 (via Fal). Auto-picks the right style from your brief, builds a templated prompt, and renders.
+A Claude Code skill that generates beautiful posters across **31 distinct visual styles** using OpenAI's GPT Image 2 (via Fal). Auto-picks the right style from your brief, builds a templated prompt, and renders.
 
 After generation, drop the PNG into **Canva → Magic / Smart Layers** to split foreground, background and text for editing.
 
@@ -24,16 +24,14 @@ quality-posters/
 │   └── skills/
 │       └── quality-posters/
 │           └── SKILL.md     # The skill — picker rules + style notes
-├── styles.js                # 23 prompt templates + auto-picker
+├── styles.js                # 31 prompt templates + auto-picker
 ├── generate.js              # CLI: node generate.js "<brief>"
 ├── examples/                # One sample render per style (PNG)
 ├── CLAUDE.md                # Project instructions for Claude Code
 └── README.md                # You are here
 ```
 
-Wait — `styles.js` lives next to `SKILL.md` in `.claude/skills/quality-posters/`. The CLI imports it from there. The `generate.js` at the project root is the entry point so users don't have to dig into the skill folder.
-
-## The 23 styles
+## The 31 styles
 
 | ID | Vibe | Best for |
 |---|---|---|
@@ -44,11 +42,11 @@ Wait — `styles.js` lives next to `SKILL.md` in `.claude/skills/quality-posters
 | `corporate-report` | Editorial photo, Didone serif, generous whitespace | Annual reports, executive |
 | `indie-gig-riso` | Two-color risograph, hand-cut zine | Underground music, DIY events |
 | `luxury-real-estate` | Photo top 2/3, forest-green serif (uses `--ref=<url>`) | Listings, open houses |
+| `luxury-estate-cover` | Full-bleed dusk estate, magazine restraint | Estate brochures, architectural retreats |
 | `art-deco` | Gold sunburst on midnight, mirrored ornament | 1920s glam, theatre |
 | `bauhaus-geometric` | Primary shapes, lowercase sans, hairline rules | Design school, exhibitions |
 | `ukiyo-e` | Japanese woodblock, vertical kanji, hanko seal | Edo retrospectives, Japan tourism |
 | `psychedelic-60s` | Fillmore-era melting bubble lettering | Sixties rock, hippie revival |
-| `y2k-chrome` | Lavender-pink gradient, chrome bubbles, glossy bevel | Early-2000s pop nostalgia |
 | `vaporwave-synth` | Sunset gradient, chrome floor grid, roman bust | Synthwave, retro futurism |
 | `saul-bass-minimal` | Cut-paper graphic, two-pass screen print | Minimalist film, classic Hitchcock vibe |
 | `memphis-80s` | Mint background, terrazzo and zigzag patterns | Postmodern 80s revival |
@@ -58,8 +56,16 @@ Wait — `styles.js` lives next to `SKILL.md` in `.claude/skills/quality-posters
 | `pastel-mindful` | Dusty rose to sage gouache, ceramic teacup | Wellness, meditation, retreats |
 | `sumi-e-zen` | Rice paper, single bamboo brushstroke | Zen calligraphy, tea ceremonies |
 | `loteria-folk` | Mexican folk-art, papel-picado border | Día de los Muertos, festivals |
-| `tarot-mystical` | Gothic arch, midnight indigo, gold leaf | Tarot decks, mystical, oracle |
 | `surreal-dreamscape` | Painterly oil, raining apples, floating doorway | Surrealism, dreamlike art shows |
+| `documentary-portrait` | Magnum-style B&W reportage | Photo essays, gallery exhibitions |
+| `sports-action-hero` | Stadium-night runner, lens flares, stencil sans | Race events, athletic campaigns |
+| `album-cover-portrait` | 70s soul-funk vinyl, mustard band + serif | Album drops, vinyl reissues |
+| `post-apoc-sword` | Korean action-RPG key art, female warrior | Game key visuals, sci-fi action |
+| `lone-traveler-cargo` | Melancholic wanderer + cargo, Icelandic ash | Atmospheric games, narrative trailers |
+| `neon-noir-cyberpunk` | Rain-soaked megacity, hologram billboards | Cyberpunk films, dystopian fiction |
+| `streetwear-lookbook` | Concrete studio, oversized cargo + hoodie | Fashion drops, brand lookbooks |
+| `minimal-tech-keynote` | Pure black, single floating product, thin sans | Product reveals, gadget launches |
+| `absurd-transit-map` | Vignelli subway diagram with mood-station names | Editorial illustration, conceptual posters |
 
 Browse `examples/` for one rendered sample per style.
 
@@ -74,10 +80,10 @@ node generate.js "weekend silent retreat in the mountains"
 # → pastel-mindful
 
 # Force a style
-node generate.js "an album drop" --style=y2k-chrome
+node generate.js "an album drop" --style=album-cover-portrait
 
 # Three variations of the same brief (subtle colour and framing shifts)
-node generate.js "tarot deck launch" --n=3
+node generate.js "narrative game launch" --style=lone-traveler-cargo --n=3
 
 # Real estate uses a reference photo (any public URL)
 node generate.js "open house, modern beach home" \
@@ -107,7 +113,7 @@ This skill deliberately does **not** ship a PSD-layering pipeline. Canva's Magic
 
 ## Adding your own style
 
-1. Open `.claude/skills/quality-posters/styles.js`.
+1. Open `styles.js`.
 2. Add an entry to the `styles` object:
    ```js
    'your-style-id': {

@@ -1,4 +1,4 @@
-// Quality Posters — style catalog
+// Quality Posters — style catalog (31 styles)
 // Each style has a `build(input)` that returns the final prompt string.
 // `input` is `{ title, subtitle, body, footer, subject }` — all optional.
 
@@ -55,6 +55,11 @@ Layout below the image, in order top to bottom:
 Top-right corner: a tiny minimal brokerage wordmark in deep navy. Portrait orientation. Tasteful and aspirational. Magazine-quality print feel. Do not crop, distort, or restyle the input photograph.`,
   },
 
+  'luxury-estate-cover': {
+    label: 'Luxury Estate Cover',
+    build: (i) => `A luxury real-estate brochure cover, portrait orientation, cinematic estate-magazine aesthetic. Full-bleed dusk photograph of ${f(i.subject, 'a single architecturally striking modern home cantilevered over a forested hillside, oversized floor-to-ceiling windows glowing warm amber from within, an infinity pool reflecting a deep purple twilight sky with a single faint star, a shadowy silhouette of a sequoia forest beyond')}. Soft mist rising. Drone-shot composition, slow shutter, clean deep blacks. The lower third dimmed by a very subtle dark gradient for legibility. Top-right corner small refined serif wordmark: "${f(i.subtitle, 'WILDWOOD ESTATES')}". Mid-poster centred in elegant tall thin Didone serif, all caps: "${f(i.title, 'QUIET MAJESTY')}". Below in fine italic light: "${f(i.body, 'an architectural retreat above the redwoods')}". Bottom-left small tracked sans-serif: "${f(i.footer, '1414 RIDGE LANE · BY APPOINTMENT')}". A single tiny embossed brokerage crest in the very bottom centre. No data tables, no feature bullets — pure magazine cover restraint.`,
+  },
+
   'art-deco': {
     label: 'Art Deco',
     build: (i) => `An Art Deco theatre poster, portrait orientation, 1920s Gatsby-era opulence. Deep midnight-black background with elaborate gold geometric sunburst rays radiating from the upper center, intricate stepped fan motifs in burnished gold and ivory. ${f(i.subject, 'A sleek silhouette of a flapper in profile holding a long cigarette holder, rendered in flat gold leaf with crisp angular lines')}. Symmetrical composition, mirrored ornament. Top in tall condensed Art Deco serif: "${f(i.title, 'THE GOLDEN HOUR')}". Below in finer engraved caps: "${f(i.subtitle, 'A REVUE IN THREE ACTS')}". Bottom plate: "${f(i.footer, 'OPENING NIGHT · 14 FEBRUARY 1928 · DRESS BLACK TIE')}". Faint paper grain, slight gold foil sheen. Looks pressed on heavy card stock.`,
@@ -73,11 +78,6 @@ Top-right corner: a tiny minimal brokerage wordmark in deep navy. Portrait orien
   'psychedelic-60s': {
     label: 'Psychedelic 60s',
     build: (i) => `A 1960s psychedelic rock concert poster, portrait orientation, in the visual tradition of Fillmore-era San Francisco hand-lettering. Vibrating complementary palette: hot magenta, acid lime green, and tangerine orange, deliberately eye-straining. Hand-drawn melting bubble lettering filling almost the entire poster, undulating around ${f(i.subject, 'a central illustration of a peacock with feathers morphing into mandala swirls')}. Type is barely legible by design — large flowing custom lettering reads "${f(i.title, 'ELECTRIC GARDEN')}". Smaller hand-drawn line below: "${f(i.subtitle, 'with The Velvet Hour and Sunday Choir')}". Bottom hand-lettered: "${f(i.footer, 'BRIDGE HALL · 4 JULY 1968 · TIX $3.50')}". Aged off-white poster paper, slight ink bleed where the inks overlap.`,
-  },
-
-  'y2k-chrome': {
-    label: 'Y2K Chrome',
-    build: (i) => `A Y2K-era pop-music poster, portrait orientation, early-2000s teen-magazine chrome aesthetic. Glossy lavender-pink gradient background with floating chrome bubbles, lens flares, and tiny sparkle stars. ${f(i.subject, 'A liquid-chrome text logo with bevel-and-emboss reflections')} that reads "${f(i.title, 'CYBERHEART')}" in a futuristic squarish typeface, slight motion blur trailing behind. A pixelated heart icon dotting the i. Below in compressed italic: "${f(i.subtitle, 'ALBUM RELEASE · 11.11.2001')}". A scrolling marquee strip across the bottom in low-res LED-pixel font: "${f(i.footer, 'OUT NOW · LIMITED CD-ROM EDITION')}". Subtle CRT scanlines and slight chromatic aberration on the edges.`,
   },
 
   'vaporwave-synth': {
@@ -125,42 +125,89 @@ Top-right corner: a tiny minimal brokerage wordmark in deep navy. Portrait orien
     build: (i) => `A Mexican folk-art Lotería-style poster, portrait orientation, in the spirit of traditional Día de los Muertos illustrated playing-card art. Vibrant saturated palette: marigold orange, deep sapphire blue, hot pink, cactus green, bone white. ${f(i.subject, 'A central illustrated tableau framed by an ornate decorative border of papel-picado cut-paper patterns: a sugar-skull calavera with rose blossoms in the eye sockets, holding a tiny mariachi guitar, surrounded by floating cempasúchil marigold petals and a luna moth')}. Hand-drawn folk-art linework with flat color fills and dotted shading. Top of poster in chunky hand-lettered serif: "${f(i.title, 'EL CORAZÓN')}". Below in smaller hand-painted script: "${f(i.subtitle, 'Festival of Souls')}". Bottom plate: "${f(i.footer, '31 OCTUBRE — 2 NOVIEMBRE · ZÓCALO CENTRAL')}". Aged, slight ink bleed, looks like a hand-printed lithograph.`,
   },
 
-  'tarot-mystical': {
-    label: 'Tarot Mystical',
-    build: (i) => `A mystical tarot-card-style poster, portrait orientation, in the visual tradition of medieval illuminated manuscripts. Deep midnight indigo background with hand-painted gold-leaf detailing. An ornate gothic arch frame surrounds a central illustration: ${f(i.subject, 'a tall robed figure holding a glowing lantern, standing on a craggy cliff under a star-studded sky with a silver crescent moon and a single comet trail')}. Fine cross-hatched linework, painterly gold accents, slight craquelure. Roman numeral at the top inside an inset cartouche: "${f(i.subtitle, 'IX')}". Beneath the figure in serif engraved caps: "${f(i.title, 'THE HERMIT')}". Bottom of poster in small italic Latin: "${f(i.footer, 'qui sibi lucem facit, ducit alios')}". Tiny corner glyphs of zodiac symbols. Looks like a page from an aged tarot deck pressed in heavy cardstock.`,
-  },
-
   'surreal-dreamscape': {
     label: 'Surreal Dreamscape',
     build: (i) => `A surrealist dreamscape poster, portrait orientation, in the tradition of mid-century surrealism. ${f(i.subject, 'A perfectly clear cerulean sky with a few pillowy clouds, but one cloud is gently raining tiny green apples onto a calm reflective sea below. Floating in the center: a single ornate doorway with no walls around it, slightly ajar, the inside glowing warm amber as if it leads somewhere else entirely. A bowler-hat silhouette in the bottom-left, rendered as a perfect black cutout')}. Painterly oil-on-canvas brushwork, slight crackle. Top of poster in elegant deep-blue serif caps: "${f(i.title, 'THE OPEN ROOM')}". Below in fine italic: "${f(i.subtitle, 'an exhibition of contemporary surrealism')}". Bottom plate in tracked small caps: "${f(i.footer, 'PIER GALLERY · 2 — 30 MAY')}". Slight gallery-poster paper texture.`,
   },
+
+  'documentary-portrait': {
+    label: 'Documentary Portrait',
+    build: (i) => `A documentary-photography poster, portrait orientation, in the visual tradition of Magnum reportage. Full-bleed black-and-white photograph of ${f(i.subject, 'an elderly fisherman with deeply weathered skin and a thick salt-grey beard, captured in a single decisive moment as he mends a coiled rope on the deck of a small wooden boat at dawn')}. Natural side light from low sun, harsh contrast, fine grain. The subject looks slightly off-camera, eyes calm and far. Composition leaves the upper third as moody overcast sky for type. Top-left in elegant compressed serif caps: "${f(i.title, 'THE LAST HARBOUR')}". Below in italic light: "${f(i.subtitle, 'stories from the edge of the north sea')}". Bottom-left small tracked caps: "${f(i.footer, 'A PHOTO ESSAY · PIER GALLERY · 4 — 28 JUNE')}". Looks like an authentic gelatin-silver print exhibition poster.`,
+  },
+
+  'sports-action-hero': {
+    label: 'Sports Action Hero',
+    build: (i) => `A sports campaign poster, portrait orientation, dramatic stadium-night photography. ${f(i.subject, 'A muscular middle-distance runner in mid-stride, frozen in motion at peak extension, sweat catching the light, wearing a sleek tangerine running singlet and short black shorts with neon piping')}. Photographed from a low side angle against a sea of out-of-focus stadium floodlights bursting like stars in the dark night, lens flares, light streaks trailing behind suggesting speed. Deep cyan and amber colour grade. Massive stencil-style condensed sans-serif title across the top in white with a tangerine drop-shadow: "${f(i.title, 'OUTRUN THE NIGHT')}". Subtitle in spaced caps below: "${f(i.subtitle, 'THE 10K SERIES · ROUND THREE')}". Bottom strip in flat black band with bright tangerine type: "${f(i.footer, 'NORTH STADIUM · SAT 22 NOVEMBER · 21:00')}". A small swoosh-style mark in the lower-right corner. High-impact athletic feel.`,
+  },
+
+  'album-cover-portrait': {
+    label: 'Album Cover Portrait',
+    build: (i) => `A vinyl-record album cover poster, portrait square-ish orientation, late-1970s soul-funk reissue aesthetic. ${f(i.subject, 'A medium-shot studio portrait of a young woman with a natural afro, wearing a turtleneck mustard-yellow sweater and oversized rose-tinted aviator glasses, leaning casually against a deep teal painted backdrop')}. Soft warm tungsten light, slight 35mm film grain, subtle chromatic vignette, the colour palette pulled toward burnt orange and cyan. The subject looks directly into the camera with a quiet confident half-smile. Bottom third overlaid with a thick mustard-yellow band. On the band in tall condensed serif caps: "${f(i.title, 'RUTH OKOYE')}". Below in smaller spaced italic: "${f(i.subtitle, 'SLOW FIRE — A DEBUT IN TEN MOVEMENTS')}". Bottom-right corner inside the band, a small spinning vinyl glyph and label info: "${f(i.footer, 'GOLDLEAF SOUNDS · LP 047 · 2026')}". Slight paper-sleeve wear at the corners.`,
+  },
+
+  'post-apoc-sword': {
+    label: 'Post-Apocalyptic Sword',
+    build: (i) => `A cinematic post-apocalyptic action game key-art poster, portrait orientation, in the visual register of a Korean AAA action-adventure title. Center: ${f(i.subject, 'a single agile female warrior in a tight matte-black tactical bodysuit with iridescent silver seams, holding a long thin curved energy blade that glows pale cyan, hair tied in a long ponytail whipping in the wind, photographed from a low hero angle as she stands on the broken edge of an overgrown ruined skyscraper at golden-hour')}. Behind her: a vast crumbling overgrown megacity, vines and ash, distant alien biomechanical monstrosities silhouetted against a blood-orange smog sky. Dramatic volumetric god-rays through the haze. Photoreal cinematic 3D render, ultra-detailed, depth of field, slight chromatic aberration. Bottom band of the poster in a sleek geometric sans-serif title: "${f(i.title, 'OBSIDIAN BLOOM')}". Tagline in fine spaced caps below: "${f(i.subtitle, 'RECLAIM WHAT REMAINS')}". Bottom strip with platform glyphs and release window: "${f(i.footer, 'WINTER 2026 — PS5 · PC')}". AAA game-poster polish.`,
+  },
+
+  'lone-traveler-cargo': {
+    label: 'Lone Traveler Cargo',
+    build: (i) => `A melancholic sci-fi key-art poster, portrait orientation, dreamlike Icelandic apocalypse aesthetic. ${f(i.subject, 'Single lone traveler, photographed from behind in long-shot, walking away from camera across a vast empty volcanic-ash basalt plain that stretches to a low horizon. He carries an absurdly tall stack of metal cargo crates strapped to his back with thick rubber harnesses')}. Pale golden particulate ash drifting through the air like glowing pollen. Distant snow-capped jagged mountain range under a vast pewter overcast sky. A small encapsulated infant pod glows soft amber at his hip. Shallow puddles of black tar reflect the sky in surreal patterns. Cool desaturated colour grade, slight film grain. A single phantom handprint floats faintly in the upper-right empty sky. Top of poster in a thin elegant condensed serif title in cream: "${f(i.title, 'THE LONG CARRY')}". Beneath in fine italic sans: "${f(i.subtitle, 'a meditation on connection')}". Bottom strip in small monospace caps: "${f(i.footer, 'AN INTERACTIVE EXPERIENCE · 2026')}". Looks like prestige game key-art. Quietly devastating.`,
+  },
+
+  'neon-noir-cyberpunk': {
+    label: 'Neon Noir Cyberpunk',
+    build: (i) => `A neon-noir cyberpunk film poster, portrait orientation, in the visual register of dystopian future cinema. Setting: ${f(i.subject, 'a rain-soaked megacity street at night, towering brutalist concrete megastructures looming overhead with massive flickering hologram billboards in pink and electric cyan projecting a stylized geisha sipping a soda. Heavy diagonal rain catching the neon, steam rising from the wet asphalt, deep noir shadows. Mid-foreground: a lone trench-coated figure with their back turned to camera, walking slowly down the alley toward a distant amber glow, surrounded by faceless umbrella-carrying crowds. Dense Japanese kanji and Chinese signage on every surface')}. Painterly photoreal, deep blacks, electric purple-magenta haze, slight film grain, anamorphic lens flare streaks across the frame. Top of poster in tall condensed serif caps in dirty cream: "${f(i.title, 'RAIN CITY')}". Subtitle in italic light: "${f(i.subtitle, 'the future remembers everything')}". Bottom plate of fake billing in tiny condensed type, single line: "${f(i.footer, 'IN THEATRES · WINTER')}". Letterboxed aspect ratio with thin black bars top and bottom. Cinematic 70mm prestige feel.`,
+  },
+
+  'streetwear-lookbook': {
+    label: 'Streetwear Lookbook',
+    build: (i) => `A streetwear brand lookbook poster, portrait orientation, Tokyo-meets-NYC editorial fashion energy. Cool clean concrete-grey studio backdrop with one harsh slash of natural daylight cutting diagonally across the floor. ${f(i.subject, 'A single young model standing confidently in a wide stance, wearing oversized cargo pants in washed olive, a heavyweight cream boxy hoodie with a small embroidered logo on the chest, chunky black skate sneakers, and a small black crossbody bag slung tight')}. Cool desaturated colour grade, slight 35mm grain. Top-left corner stacked sans-serif title in heavy black: "${f(i.title, 'RESERVE / 04')}". Subtitle directly under in tight tracked caps: "${f(i.subtitle, 'SS26 LOOKBOOK · DROP FOUR')}". Bottom-right small block: brand wordmark in thin futura caps: "${f(i.body, 'GREYWORKS')}". Bottom-left tracked monospace footer: "${f(i.footer, 'FRI 12 SEPT · IN-STORE & ONLINE')}". Clean editorial restraint, no clutter. Magazine-quality photography.`,
+  },
+
+  'minimal-tech-keynote': {
+    label: 'Minimal Tech Keynote',
+    build: (i) => `A minimalist tech product reveal poster, portrait orientation, keynote-stage aesthetic. Pure black background with a single soft luminous cool-blue radial halo glowing from the centre. Centred and floating: ${f(i.subject, 'a single sleek product hero shot of a thin matte-grey ceramic wearable device — a perfectly circular puck about the size of a watch face, polished aluminium edge, single tiny illuminated white dot indicator')}. Hyper-detailed photoreal product photography, dramatic single-source key light from the upper-left, soft falloff, every surface flawless, shallow depth of field, faint specular highlights. Top of poster in ultra-thin sans-serif geometric type, lowercase: "${f(i.title, 'lume')}". Beneath in even thinner spaced caps: "${f(i.subtitle, 'ATTENTION, REIMAGINED')}". Far below the product, single short line in tiny tracked grey caps: "${f(i.footer, 'OCTOBER 14')}". Generous negative space. No bullet points, no specs.`,
+  },
+
+  'absurd-transit-map': {
+    label: 'Absurd Transit Map',
+    build: (i) => `A Massimo Vignelli-style transit map poster, portrait orientation, designed in the precise visual language of the 1972 New York City subway diagram. Pure white background. Clean 60-degree-and-45-degree angled coloured route lines crossing the poster: a hot-pink line, a deep-navy line, a marigold line, a forest-green line, a slate-grey line, all with perfect rounded corners and consistent stroke width. Stations rendered as small black dots with thin tick marks, labelled in tight Helvetica caps. The lines and stations are real-looking but the names are emotional states — stations include: ${f(i.subject, '"MILD ANXIETY JUNCTION", "THE DREAD EXPRESS", "QUIET SUNDAY", "OPTIMISM HEIGHTS", "MIDNIGHT REGRET", "SLOW REVELATION", "CRYING ON THE BUS", "AN OLD SONG ON SHUFFLE", "HOPE / LOSS INTERCHANGE"')}. Top-right corner master title in heavy Helvetica caps: "${f(i.title, 'INNER LINES')}". Below in small light caps: "${f(i.subtitle, 'A DIAGRAM OF MOODS · UPDATED APRIL 2026')}". Bottom-right small block: a transit-style legend showing each colour line by category. Bottom-left tiny tracked caps: "${f(i.footer, 'TRANSIT-INSPIRED · NOT FOR ACTUAL TRAVEL')}". Crisp printed feel.`,
+  },
 };
 
-// Auto-pick: matches keywords in the brief to a style id.
 const PICK_RULES = [
   ['cinematic-neonoir', /\b(noir|thriller|crime|detective|dark cinematic|moody)\b/i],
   ['vintage-travel', /\b(travel|destination|tourism|alpine|railway|vintage poster)\b/i],
-  ['swiss-minimal-typo', /\b(swiss|minimal|typography|helvetica|design lecture|bauhaus lecture)\b/i],
+  ['swiss-minimal-typo', /\b(swiss|minimal|typography|helvetica|design lecture)\b/i],
   ['tech-conf-darkmode', /\b(tech conf|developer|agentic|ai conference|hackathon|startup summit)\b/i],
   ['corporate-report', /\b(annual report|earnings|executive|finance|holdings|enterprise cover)\b/i],
   ['indie-gig-riso', /\b(gig|underground|diy|riso|risograph|punk|small venue)\b/i],
-  ['luxury-real-estate', /\b(listing|open house|real estate|property|home for sale|broker)\b/i],
+  ['luxury-real-estate', /\b(listing|open house|home for sale|broker)\b/i],
+  ['luxury-estate-cover', /\b(estate cover|architectural retreat|luxury home magazine|estate brochure)\b/i],
   ['art-deco', /\b(art deco|gatsby|1920s|deco|jazz age|flapper)\b/i],
   ['bauhaus-geometric', /\b(bauhaus|geometric|primary color|design school|dessau)\b/i],
   ['ukiyo-e', /\b(ukiyo|woodblock|edo|japanese print|hokusai|fuji)\b/i],
   ['psychedelic-60s', /\b(psychedelic|sixties|60s|hippie|fillmore|trippy)\b/i],
-  ['y2k-chrome', /\b(y2k|early 2000s|chrome bubble|cybery2k|bubblegum pop)\b/i],
   ['vaporwave-synth', /\b(vaporwave|synthwave|retro futur|80s neon|aesthetic)\b/i],
   ['saul-bass-minimal', /\b(saul bass|cut paper|hitchcock|minimal film)\b/i],
   ['memphis-80s', /\b(memphis|sottsass|postmodern 80s|terrazzo|clashing pattern)\b/i],
-  ['editorial-fashion', /\b(fashion|editorial|magazine cover|haute|couture|vogue style)\b/i],
-  ['symmetric-storybook', /\b(symmetric|storybook|wes anderson|dollhouse|pastel film)\b/i],
+  ['editorial-fashion', /\b(fashion|editorial|magazine cover|haute|couture)\b/i],
+  ['symmetric-storybook', /\b(symmetric|storybook|dollhouse|pastel film)\b/i],
   ['pop-art-comic', /\b(pop art|comic|lichtenstein|ben.day|halftone)\b/i],
   ['pastel-mindful', /\b(wellness|mindful|meditat|retreat|calm|quiet|self.care)\b/i],
   ['sumi-e-zen', /\b(zen|sumi|ink wash|monastic|tea ceremony|japanese minimal)\b/i],
   ['loteria-folk', /\b(día de|day of the dead|loteria|mexican|folk art|festival of souls)\b/i],
-  ['tarot-mystical', /\b(tarot|mystical|illuminated|astrology|oracle|esoteric)\b/i],
   ['surreal-dreamscape', /\b(surreal|magritte|dreamscape|dreamlike|absurd|floating)\b/i],
+  ['documentary-portrait', /\b(documentary|reportage|magnum|photo essay|photojournal)\b/i],
+  ['sports-action-hero', /\b(stadium|race|marathon|athletic action|sports event)\b/i],
+  ['album-cover-portrait', /\b(album cover|vinyl|soul|funk|debut album|lp release)\b/i],
+  ['post-apoc-sword', /\b(post.apocalyptic|action game|sci.fi game|ruined city|warrior)\b/i],
+  ['lone-traveler-cargo', /\b(lone traveler|melancholic sci.?fi|iceland|cargo|wanderer)\b/i],
+  ['neon-noir-cyberpunk', /\b(cyberpunk|neon noir|dystopian|megacity|hologram)\b/i],
+  ['streetwear-lookbook', /\b(streetwear|lookbook|drop|collection|hypebeast)\b/i],
+  ['minimal-tech-keynote', /\b(tech product|keynote|gadget reveal|product launch|apple.style)\b/i],
+  ['absurd-transit-map', /\b(transit map|subway|vignelli|mood map|diagram)\b/i],
 ];
 
 export function pickStyle(brief) {

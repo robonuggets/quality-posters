@@ -1,11 +1,11 @@
 ---
 name: quality-posters
-description: Generate quality posters across 23 distinct visual styles using GPT Image 2 (via Fal). Auto-picks the right style from the user's brief, builds a templated prompt, and renders. Triggers on "quality posters", "make a poster", "poster style", "generate poster".
+description: Generate quality posters across 31 distinct visual styles using GPT Image 2 (via Fal). Auto-picks the right style from the user's brief, builds a templated prompt, and renders. Triggers on "quality posters", "make a poster", "poster style", "generate poster".
 ---
 
 # Quality Posters
 
-A poster generator with a curated catalog of 23 visual styles. The agent picks the style that fits the brief, builds the prompt, and generates with GPT Image 2.
+A poster generator with a curated catalog of 31 visual styles. The agent picks the style that fits the brief, builds the prompt, and generates with GPT Image 2.
 
 After generation, layer separation is handled outside this skill — open the PNG in Canva and use Magic / Smart Layers to split foreground/background/text for editing.
 
@@ -41,12 +41,12 @@ The script reads `FAL_KEY` from `.env` at the project root. Output PNGs go to `.
 | tech conference / agentic web / dev event | `tech-conf-darkmode` |
 | annual report / executive / finance | `corporate-report` |
 | live music / DIY gig / underground band | `indie-gig-riso` |
-| home listing / open house / luxury property | `luxury-real-estate` |
+| home listing / open house with photo | `luxury-real-estate` |
+| luxury estate brochure / architectural retreat | `luxury-estate-cover` |
 | art deco / Gatsby / 1920s glam | `art-deco` |
 | Bauhaus / primary geometric / design school | `bauhaus-geometric` |
 | Japanese woodblock / Edo / classical Japan | `ukiyo-e` |
 | sixties rock / Fillmore / hippie concert | `psychedelic-60s` |
-| Y2K / early 2000s / chrome bubble pop | `y2k-chrome` |
 | synthwave / retro futurism / 80s sunset | `vaporwave-synth` |
 | minimalist film / cut-paper / Hitchcock vibe | `saul-bass-minimal` |
 | 80s postmodern / playful clashing patterns | `memphis-80s` |
@@ -56,8 +56,16 @@ The script reads `FAL_KEY` from `.env` at the project root. Output PNGs go to `.
 | wellness / meditation / retreat / soft calm | `pastel-mindful` |
 | zen / Japanese ink / monastic minimal | `sumi-e-zen` |
 | Día de los Muertos / Mexican folk / festival | `loteria-folk` |
-| tarot / mystical / illuminated manuscript | `tarot-mystical` |
 | surreal / Magritte / dreamlike | `surreal-dreamscape` |
+| documentary / Magnum reportage / photo essay | `documentary-portrait` |
+| stadium / race / athletic event campaign | `sports-action-hero` |
+| album cover / vinyl / soul-funk debut | `album-cover-portrait` |
+| post-apocalyptic action game key art | `post-apoc-sword` |
+| melancholic sci-fi wanderer / cargo / Iceland | `lone-traveler-cargo` |
+| cyberpunk / neon noir / dystopian megacity | `neon-noir-cyberpunk` |
+| streetwear lookbook / drop / collection | `streetwear-lookbook` |
+| tech product reveal / keynote / Apple-style | `minimal-tech-keynote` |
+| absurd transit map / mood diagram | `absurd-transit-map` |
 
 If nothing matches confidently, ask the user to pick from a 3-option shortlist of the closest styles.
 
@@ -73,7 +81,7 @@ Each style is a self-contained prompt template defined in `styles.js`. The field
 
 If a field isn't provided, leave it generic (e.g. "EVENT NAME · CITY · DATE") rather than ask 5 questions.
 
-### Catalog (23 styles)
+### Catalog (31 styles)
 
 1. `cinematic-neonoir` — rainy Tokyo alley, neon, distressed serif title, fake billing block
 2. `vintage-travel` — 1950s WPA / Roger Broders, flat color, cobalt + cream + red
@@ -81,12 +89,12 @@ If a field isn't provided, leave it generic (e.g. "EVENT NAME · CITY · DATE") 
 4. `tech-conf-darkmode` — charcoal, abstract chrome sculpture, geometric sans-serif title, monospace footer
 5. `corporate-report` — premium off-white, single editorial photo, Didone serif, refined whitespace
 6. `indie-gig-riso` — risograph two-color, halftone collage, hand-cut zine feel
-7. `luxury-real-estate` — Compass-style flyer, photo top 2/3, forest-green serif, three-column data block (supports a real photo via `--ref=<image>`)
-8. `art-deco` — gold geometric sunburst on midnight black, tall condensed serif, mirrored ornament
-9. `bauhaus-geometric` — primary red/blue/yellow shapes, lowercase sans, hairline rules
-10. `ukiyo-e` — Japanese woodblock, great wave or Fuji, vertical kanji column + small hanko seal
-11. `psychedelic-60s` — Fillmore-era hand-drawn melting bubble lettering, hot magenta + lime + tangerine
-12. `y2k-chrome` — lavender-pink gradient, chrome bubbles, lens flares, glossy bevel typography
+7. `luxury-real-estate` — listing flyer, photo top 2/3, forest-green serif, three-column data block (uses `--ref=<image>`)
+8. `luxury-estate-cover` — full-bleed dusk estate photo, Didone "QUIET MAJESTY", magazine-cover restraint
+9. `art-deco` — gold geometric sunburst on midnight black, tall condensed serif, mirrored ornament
+10. `bauhaus-geometric` — primary red/blue/yellow shapes, lowercase sans, hairline rules
+11. `ukiyo-e` — Japanese woodblock, great wave or Fuji, vertical kanji column + small hanko seal
+12. `psychedelic-60s` — Fillmore-era hand-drawn melting bubble lettering, hot magenta + lime + tangerine
 13. `vaporwave-synth` — sunset gradient, chrome floor grid, roman bust, glowing pink + cyan title
 14. `saul-bass-minimal` — single torn-paper graphic on cream, two-pass screen print
 15. `memphis-80s` — mint background, clashing terrazzo and zigzag patterns, chunky multicolor type
@@ -96,8 +104,16 @@ If a field isn't provided, leave it generic (e.g. "EVENT NAME · CITY · DATE") 
 19. `pastel-mindful` — dusty rose to sage gouache wash, ceramic teacup, light serif typography
 20. `sumi-e-zen` — rice paper, single bamboo brushstroke, vast negative space, vermilion hanko
 21. `loteria-folk` — vibrant Mexican folk-art, papel-picado border, marigold + sapphire + cactus green
-22. `tarot-mystical` — gothic arch frame, midnight indigo + gold leaf, roman numeral cartouche
-23. `surreal-dreamscape` — clear sky raining apples, floating doorway, painterly oil-on-canvas
+22. `surreal-dreamscape` — clear sky raining apples, floating doorway, painterly oil-on-canvas
+23. `documentary-portrait` — Magnum-style B&W reportage portrait, harsh natural light, exhibition poster
+24. `sports-action-hero` — stadium-night runner mid-stride, lens flares, stencil sans + tangerine
+25. `album-cover-portrait` — 70s soul-funk vinyl cover, mustard band + serif title, warm tungsten light
+26. `post-apoc-sword` — Korean AAA action-RPG key art, female warrior + glowing blade, ruined megacity
+27. `lone-traveler-cargo` — melancholic sci-fi wanderer with cargo stack, Icelandic ash plain, golden particulate
+28. `neon-noir-cyberpunk` — rain-soaked megacity, hologram billboards, anamorphic flares, cinematic 70mm
+29. `streetwear-lookbook` — concrete studio backdrop, oversized cargo + hoodie, Tokyo-NYC editorial
+30. `minimal-tech-keynote` — pure black, single floating product hero, ultra-thin lowercase sans, generous whitespace
+31. `absurd-transit-map` — Vignelli subway diagram, coloured route lines, stations named after emotional states
 
 ## Generation Settings (locked)
 
